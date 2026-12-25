@@ -1,18 +1,20 @@
-import { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import {
   AppBar, Toolbar, Typography, Tabs, Tab, Box,
 } from '@mui/material'
-import ChatIcon from '@mui/icons-material/Chat'
+import SmartToyIcon from '@mui/icons-material/SmartToy'
 import MenuBookIcon from '@mui/icons-material/MenuBook'
 import TranslateIcon from '@mui/icons-material/Translate'
-import SettingsIcon from '@mui/icons-material/Settings'
+import FitnessCenterIcon from '@mui/icons-material/FitnessCenter'
+import DocumentScannerIcon from '@mui/icons-material/DocumentScanner'
+import { FuriganaSwitch } from './Furigana'
 
 const tabs = [
-  { label: 'Chat', path: '/chat', icon: <ChatIcon /> },
+  { label: 'Claude Code', path: '/chat', icon: <SmartToyIcon /> },
   { label: 'Vocabulary', path: '/vocabulary', icon: <MenuBookIcon /> },
   { label: 'Translate', path: '/translate', icon: <TranslateIcon /> },
-  { label: 'Settings', path: '/settings', icon: <SettingsIcon /> },
+  { label: '練習 Practice', path: '/practice', icon: <FitnessCenterIcon /> },
+  { label: 'OCR', path: '/ocr', icon: <DocumentScannerIcon /> },
 ]
 
 export default function Navigation() {
@@ -36,6 +38,7 @@ export default function Navigation() {
             <Tab key={t.path} label={t.label} icon={t.icon} iconPosition="start" />
           ))}
         </Tabs>
+        <FuriganaSwitch />
       </Toolbar>
     </AppBar>
   )

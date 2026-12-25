@@ -6,14 +6,25 @@ services:
     container_name: jp-teacher-backend-dev
     restart: unless-stopped
     environment:
-      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
-      - OLLAMA_MODEL=${OLLAMA_MODEL:-gemma3:12b}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      # Set one of these in .env: an OAuth token uses your Claude Pro/Max plan, an API key bills the API.
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAUDE_DEFAULT_MODEL: ${CLAUDE_DEFAULT_MODEL:-claude-opus-5-5}
+      CLAUDE_TRANSLATE_MODEL: ${CLAUDE_TRANSLATE_MODEL:-claude-haiku-5-5}
+      MAX_CONCURRENT_TURNS: ${MAX_CONCURRENT_TURNS:-3}
+      # The directory Claude Code works in (reads, writes, runs commands).
+      CLAUDE_WORKSPACE: /workspace
+      # Keep Claude Code's session transcripts so conversations can resume after restarts.
+      CLAUDE_CONFIG_DIR: /claude-config
+      # Saved conversations (conversations.json).
+      DATA_DIR: /data
     ports:
       - "8000:8000"
     volumes:
       - ./backend:/app
+      - ./workspace:/workspace
+      - claude-config:/claude-config
+      - chat-data:/data
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
       interval: 10s
@@ -35,3 +46,7 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+
+volumes:
+  claude-config:
+  chat-data:

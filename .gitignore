@@ -223,3 +223,8 @@ frontend/dist/
 
 # Environment
 .env
+
+# Claude Code's working directory (only the folder itself is kept) and saved chats (no Docker)
+workspace/*
+!workspace/.gitkeep
+data/
